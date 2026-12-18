@@ -1,0 +1,1 @@
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; color: #142b45; background: #fff; } main { max-width: 68rem; margin: auto; padding: 2rem 1rem; } h1 { color: #08766f; } @media (prefers-color-scheme: dark) { :root { color: #e8f1f5; background: #142b45; } h1 { color: #80ded4; } }
