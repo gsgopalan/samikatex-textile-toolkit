@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SAMIKATEX Textile Toolkit</title><style>:root{color-scheme:light dark;font-family:system-ui,sans-serif;color:#142b45;background:#fff}main{max-width:68rem;margin:auto;padding:2rem 1rem}h1{color:#08766f}#tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem;margin:1rem 0}.tool{border:1px solid #81949e;border-radius:.7rem;padding:1rem}.tool[hidden]{display:none}h2{font-size:1.15rem}label{display:block;margin:.6rem 0}input{display:block;box-sizing:border-box;width:100%;padding:.65rem;font:inherit;border:1px solid #81949e;border-radius:.3rem}button{font:inherit;padding:.6rem 1rem;margin:.5rem .5rem .5rem 0;cursor:pointer}output{display:block;min-height:1.5em;font-weight:bold;overflow-wrap:anywhere}a{color:inherit}@media(prefers-color-scheme:dark){:root{color:#e8f1f5;background:#142b45}h1{color:#80ded4}}
+button,input,select{color:#142b45;background:#fff;border:1px solid #627886;border-radius:.3rem}select{font:inherit;padding:.45rem;max-width:100%}button{background:#e8f1f5}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #08766f;outline-offset:2px}@media(prefers-color-scheme:dark){button,input,select{color:#e8f1f5;background:#203c55;border-color:#a5bbc8}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline-color:#80ded4}}
+</style></head><body><main><header><h1>SAMIKATEX Textile Toolkit</h1><p>Free, independent textile engineering utilities.</p><p>Development preview — eight GSM and weight calculators. Preliminary formulas; independent review pending. Indian textile units: inches, mm, cm, metres, grams, kg and metric tonnes; rectangular uniform fabric assumptions. Inputs stay on your device.</p></header><label for="search">Find a calculator</label><input id="search" type="search"><div id="tools"></div><noscript>Enable JavaScript to use the calculators.</noscript><footer>MIT licence · <a href="https://github.com/gsgopalan/samikatex-textile-toolkit">Source code</a></footer></main><script type="module">// Preliminary formulas; independent reference review required before release.
+function positive(value, name) {
+  if (typeof value !== 'number' || !Number.isFinite(value) || value <= 0) throw new RangeError(name + ' must be a positive finite number');
+  return value;
+}
+function result(value) { return positive(value, 'result'); }
+function gsmFromArea(grams, areaM2) { return result(positive(grams,'grams') / positive(areaM2,'area')); }
+function gsmFromDimensions(grams, lengthM, widthM) { return gsmFromArea(grams, positive(lengthM,'length') * positive(widthM,'width')); }
+function weightKg(lengthM,widthM,gsm) { return result(positive(lengthM,'length') * positive(widthM,'width') * positive(gsm,'GSM') / 1000); }
+function lengthM(kg,widthM,gsm) { return result(positive(kg,'kg') * 1000 / (positive(widthM,'width') * positive(gsm,'GSM'))); }
+function widthM(kg,length,gsm) { return lengthM(kg,length,gsm); }
+function totalWeightKg(length,width,gsm,quantity) { if (!Number.isSafeInteger(quantity) || quantity < 1) throw new RangeError('quantity must be a positive safe integer'); return result(weightKg(length,width,gsm)*quantity); }
+// Interpret normalized finite inputs by their shortest decimal representation.
+function decimalFraction(value) {
+ const [mantissa,exponent='0']=String(value).toLowerCase().split('e');
+ const [whole,fraction='']=mantissa.split('.');
+ const shift=Number(exponent)-fraction.length;
+ const digits=BigInt(whole+fraction);
+ return shift>=0?[digits*10n**BigInt(shift),1n]:[digits,10n**BigInt(-shift)];
+}
+function quantityFromWeight(kg,length,width,gsm) { weightKg(length,width,gsm); positive(kg,'kg'); const [mass,l,w,d]=[kg,length,width,gsm].map(decimalFraction); const numerator=mass[0]*1000n*l[1]*w[1]*d[1]; const denominator=mass[1]*l[0]*w[0]*d[0]; const q=Number(numerator/denominator); if (!Number.isSafeInteger(q)) throw new RangeError('quantity exceeds safe range'); return q; }
+function weightedGsm(zones) { if (!Array.isArray(zones) || !zones.length) throw new RangeError('zones required'); let area=0, grams=0; for(const zone of zones){ const a=positive(zone.areaM2,'area'); area+=a; grams+=a*positive(zone.gsm,'GSM'); } return gsmFromArea(grams,area); }
+
+const g={gsmFromArea,gsmFromDimensions,weightKg,lengthM,widthM,totalWeightKg,quantityFromWeight,weightedGsm};
+
+const d=(label,unit='m')=>({label,unit});
+const L=d('Length'),W=d('Width'),G=d('Fabric GSM','g/m²'),K=d('Weight','kg'),M=d('Weight','g'),A=d('Area','m²'),Q=d('Quantity','pieces');
+const tools=[
+['GSM from dimensions and weight',[M,L,W],g.gsmFromDimensions,'g/m²','grams / (length × width)'],
+['GSM from sample area and weight',[M,A],g.gsmFromArea,'g/m²','grams / area'],
+['Weight from GSM',[L,W,G],g.weightKg,'kg','length × width × GSM / 1000'],
+['Length from weight',[K,W,G],g.lengthM,'m','kg × 1000 / (width × GSM)'],
+['Width from weight',[K,L,G],g.widthM,'m','kg × 1000 / (length × GSM)'],
+['Total finished weight',[L,W,G,Q],g.totalWeightKg,'kg','piece weight × quantity'],
+['Quantity from available weight',[K,L,W,G],g.quantityFromWeight,'pieces','floor(available kg / piece kg)'],
+['Weighted average GSM',[d('Zone 1 area','m²'),d('Zone 1 GSM','g/m²'),d('Zone 2 area','m²'),d('Zone 2 GSM','g/m²')],(a,b,c,e)=>g.weightedGsm([{areaM2:a,gsm:b},{areaM2:c,gsm:e}]),'g/m²','sum(area × GSM) / sum(area)']
+];
+const units={'m':[['m',1],['cm',0.01],['in',0.0254],['mm',0.001]],'m²':[['m²',1],['cm²',0.0001],['in²',0.00064516],['mm²',0.000001]],'kg':[['kg',1],['g',0.001],['t',1000]],'g':[['g',1],['kg',1000],['t',1000000]],'g/m²':[['g/m²',1]],'pieces':[['pieces',1]]};
+const examples=['500 g / (2 m × 0.5 m) = 500 GSM','5 g / 0.01 m² = 500 GSM','2 m × 1 m × 500 GSM = 1 kg','1 kg at 1 m width and 500 GSM = 2 m','1 kg at 2 m length and 500 GSM = 1 m','10 pieces of 2 m × 1 m at 500 GSM = 10 kg','10.5 kg at 1 kg per piece = 10 pieces','3 m² at 400 GSM plus 7 m² at 500 GSM = 470 GSM'];
+const root=document.querySelector('#tools');
+const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
+tools.forEach(([name,fields,fn,unit,formula],i)=>{
+ const section=el('section');section.className='tool';section.append(el('h2','OTT-01-0'+(i+1)+' — '+name),el('p','Formula: '+formula));const details=el('details');details.append(el('summary','Example, assumptions and references'),el('p',examples[i]),el('p',i===7?'Use non-overlapping zones with consistent area units.':'Use net fabric mass and uniform rectangular fabric. Excludes cutting waste, shrinkage and moisture allowances.'));const ref=el('a','Formula reference and limitations');ref.href='https://github.com/gsgopalan/samikatex-textile-toolkit/blob/ott-cp001-foundation/docs/formulas/OTT-01.md';details.append(ref);section.append(details);
+ const form=el('form'),inputs=[];
+ const addField=({label,unit})=>{const lab=el('label',label);const input=el('input');input.type='number';input.step='any';input.required=true;input.setAttribute('aria-label',label);const select=el('select');select.setAttribute('aria-label',label+' unit');for(const [name,factor] of units[unit]){const option=el('option',name);option.value=String(factor);select.append(option);}lab.append(input);form.insertBefore(lab,form.querySelector('button'));form.insertBefore(select,form.querySelector('button'));inputs.push({input,select,lab});};fields.forEach(addField);
+ if(i===7){const add=el('button','Add zone');add.type='button';add.addEventListener('click',()=>{const count=inputs.length/2+1;valid=false;out.textContent='';addField(d('Zone '+count+' area','m²'));addField(d('Zone '+count+' GSM','g/m²'));});form.append(add);}
+ const calc=el('button','Calculate');calc.type='submit';const reset=el('button','Reset');reset.type='reset';const out=el('output');out.setAttribute('aria-live','polite');
+ const outputUnit=el('select');outputUnit.setAttribute('aria-label','Result unit');for(const [name,factor] of units[unit]){const option=el('option',name);option.value=String(factor);outputUnit.append(option);}let valid=false;const copy=el('button','Copy result');copy.type='button';copy.addEventListener('click',async()=>{if(!valid)return;try{await navigator.clipboard.writeText(out.textContent);}catch{valid=false;out.textContent+=' (Copy unavailable; recalculate or select text manually.)';}});const print=el('button','Print');print.type='button';print.addEventListener('click',()=>window.print());const save=el('button','Export CSV');save.type='button';save.addEventListener('click',()=>{if(!valid)return;const csv='Utility,Result\n"'+name+'","'+out.textContent.replaceAll('"','""')+'"\n';const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));const a=el('a');a.href=url;a.download='textile-result.csv';a.click();URL.revokeObjectURL(url);});form.append(outputUnit,calc,reset,copy,print,save,out);form.addEventListener('submit',e=>{e.preventDefault();valid=false;try{out.textContent=new Intl.NumberFormat(undefined,{maximumSignificantDigits:10}).format((i===7?g.weightedGsm(inputs.filter((_,j)=>j%2===0).map((n,j)=>({areaM2:n.input.valueAsNumber*Number(n.select.value),gsm:inputs[j*2+1].input.valueAsNumber*Number(inputs[j*2+1].select.value)}))):fn(...inputs.map(n=>n.input.valueAsNumber*Number(n.select.value))))/Number(outputUnit.value))+' '+outputUnit.selectedOptions[0].textContent;valid=true;}catch(err){out.textContent=err.message;}});
+ form.addEventListener('input',()=>{valid=false;out.textContent='';});form.addEventListener('change',()=>{valid=false;out.textContent='';});form.addEventListener('reset',()=>{valid=false;out.textContent='';if(i===7){for(const n of inputs.splice(4)){n.lab.remove();n.select.remove();}}});section.append(form);root.append(section);
+});
+document.querySelector('#search').addEventListener('input',e=>{for(const section of root.children)section.hidden=!section.querySelector('h2').textContent.toLowerCase().includes(e.target.value.toLowerCase());});
+</script></body></html>
