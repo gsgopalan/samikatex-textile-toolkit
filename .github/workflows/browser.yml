@@ -1,0 +1,22 @@
+name: Cross-browser verification
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false @playwright/test@1.56.1 axe-core@4.10.3
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: python3 -m http.server 8000 > /tmp/ott-http.log 2>&1 &
+      - run: npx playwright test tests/browser.spec.mjs --workers=1 --browser=${{ matrix.browser }}

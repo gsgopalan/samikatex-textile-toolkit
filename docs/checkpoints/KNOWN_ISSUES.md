@@ -1,0 +1,2 @@
+# Known issues
+WebKit contrast defect corrected and verified at 8728c64. Latest documentation/export changes require regression confirmation. Actual branded browser acceptance and human formula review pending. CSV currently exports utility and result only; print uses browser page printing. Extreme numerical ranges and floating-point quantity boundaries require further review. No claim of laboratory certification.
