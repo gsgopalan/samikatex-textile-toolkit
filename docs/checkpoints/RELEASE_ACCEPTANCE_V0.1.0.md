@@ -21,3 +21,6 @@ Automated engine tests do not replace manual browser acceptance. No laboratory c
 
 ## Revised interface acceptance evidence
 735287a: foundation 50312067445 and three-engine run 50312067535 passed. Management opened the offline preview on Windows and demonstrated 340 g / (1 m × 112 in) = 119.52 GSM, matching the expected result. Revised paired unit fields and result display visible in management screenshot. This is partial manual acceptance, not confirmation of all browsers or all eight tools. Remaining manual and technical gates above stay open.
+
+## Management manual acceptance — 18 December 2026
+Management explicitly confirmed all eight calculators using known textile specifications, Copy result, Print/Save as PDF, CSV export and revised interface. This confirms the five-item checklist, not separate branded-browser coverage or independent technical certification. Final publication approval remains pending. Management must explicitly accept any deferred manual branded-browser coverage and formula review limitations before publication.
