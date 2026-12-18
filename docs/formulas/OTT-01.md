@@ -19,3 +19,6 @@ Revision 1.1 — mathematical reference cross-check completed; human technical a
 - Use net fabric mass, consistent dimensions and non-overlapping zones. Quantity assumes identical pieces and excludes cutting waste. No claim of ASTM compliance or laboratory certification.
 - Indian textile units apply per management amendment. International conversions are reserved for the conversion module.
 - Tests: tests/gsm.test.js, tests/gsm-verification.test.js and tests/browser.spec.mjs.
+
+## Quantity precision amendment
+OTT-01-07 uses exact rational arithmetic (BigInt) over the shortest decimal representation of normalized numeric inputs, then floors the ratio. This prevents binary division artifacts at exact decimal boundaries without rounding up a genuine shortfall. Unit normalization can still introduce floating-point representation error; measurement uncertainty and manufacturing losses are excluded. Core correction 5b89fe5 and strict regression 7ab68f3 passed all four checks, confirmed by management screenshots.
