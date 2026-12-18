@@ -1,2 +1,2 @@
 # Pending work
-Preserve exact approved master in repository; verify final branch and CI; management acceptance of CP001. CP002 engine; CP003 eight GSM calculators; CP004 release testing; CP005 public release. Local Windows workspace verification remains pending.
+Verify latest CI including CSV and keyboard tests. Verify copy/print, tablet and desktop layouts, actual Chrome/Edge/Firefox/Safari acceptance, security/privacy, numerical edge cases, and formula technical acceptance. Prepare release notes and management acceptance; deploy only after approval, then verify actual deployment. CP006 programme application follows. Windows workspace remains unverified and is not needed for GitHub development.
