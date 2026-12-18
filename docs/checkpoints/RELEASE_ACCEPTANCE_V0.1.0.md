@@ -1,0 +1,20 @@
+# v0.1.0 release candidate — acceptance checklist
+Status: draft, not authorised for release.
+
+## Scope
+Eight OTT-01 GSM and weight calculators; Indian textile units; local browser calculations; MIT licence. No commercial ERP or private data integration.
+
+## Verified evidence
+- 7ab68f3: strict decimal quantity tests and all four checks passed.
+- 57f14f5: copy/print dispatch and responsive layouts passed.
+- 0d1f872: CSP-compatible accessibility and inline-script blocking; foundation run 50310329644 and cross-browser run 50310329648 succeeded.
+
+## Outstanding acceptance gates
+- [ ] Manual Chrome, Edge, Firefox and Safari checks, including clipboard and actual print output.
+- [ ] Human textile formula review and acceptance.
+- [ ] Verify final source and release artifact, unit normalization limitations, security/privacy and recovery records.
+- [ ] Management approval before main merge or Pages publication.
+- [ ] After approval, deploy and verify public URL, then tag v0.1.0 and prepare programme application.
+
+## Limitations
+Automated engine tests do not replace manual browser acceptance. No laboratory certification or independent security audit. CSV exports utility and result only. Print uses browser page printing. Normalized unit inputs may retain floating-point conversion error. No additional credits purchased.
