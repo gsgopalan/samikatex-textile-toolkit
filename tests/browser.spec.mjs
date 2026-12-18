@@ -61,6 +61,8 @@ test('keyboard controls and mobile layout',async({page})=>{
  await page.keyboard.type('sample area');
  await expect(page.locator('.tool:visible')).toHaveCount(1);
  await page.keyboard.press('Tab');
+ await expect(page.locator('.tool:visible summary')).toBeFocused();
+ await page.keyboard.press('Tab');
  await expect(page.locator('.tool:visible').getByRole('spinbutton',{name:'Weight',exact:true})).toBeFocused();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
 });
@@ -72,4 +74,24 @@ test('automated accessibility scan in light and dark themes',async({page})=>{
   const results=await page.evaluate(async()=>await window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));
   expect(results.violations.map(v=>({id:v.id,description:v.description,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);
  }
+});
+
+test('documentation and CSV export',async({page})=>{
+ await page.goto('http://127.0.0.1:8000/');
+ await expect(page.locator('.tool details')).toHaveCount(8);
+ const card=page.locator('.tool').first();
+ await card.locator('summary').click();
+ await expect(card.getByText('500 g / (2 m × 0.5 m) = 500 GSM',{exact:true})).toBeVisible();
+ for(const [i,v] of [500,2,0.5].entries()) await card.locator('input').nth(i).fill(String(v));
+ await card.getByRole('button',{name:'Calculate',exact:true}).click();
+ const [download]=await Promise.all([page.waitForEvent('download'),card.getByRole('button',{name:'Export CSV'}).click()]);
+ const stream=await download.createReadStream();
+ let csv='';for await(const chunk of stream)csv+=chunk.toString();
+ expect(csv).toContain('"GSM from dimensions and weight","500 g/m²"');
+ await card.locator('input').first().fill('-1');
+ await card.getByRole('button',{name:'Calculate',exact:true}).click();
+ await expect(card.locator('output')).toContainText('positive');
+ await page.evaluate(()=>{window.exportCalls=0;URL.createObjectURL=()=>{window.exportCalls++;return 'blob:test';};});
+ await card.getByRole('button',{name:'Export CSV'}).click();
+ expect(await page.evaluate(()=>window.exportCalls)).toBe(0);
 });
