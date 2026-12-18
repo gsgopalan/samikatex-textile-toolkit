@@ -26,3 +26,6 @@ Automated engine tests do not replace manual browser acceptance. No laboratory c
 Management explicitly confirmed all eight calculators using known textile specifications, Copy result, Print/Save as PDF, CSV export and revised interface. This confirms the five-item checklist, not separate branded-browser coverage or independent technical certification. Final publication approval remains pending. Management must explicitly accept any deferred manual branded-browser coverage and formula review limitations before publication.
 
 Management explicitly approved publication and deferral of independent human formula review and additional branded browser coverage. Final deployment verification remains required.
+
+## Publication evidence
+PR #1 merged successfully at 6fc5b99ccf69375f09448a2db2c87199a629741d. Management screenshot confirms public website loads. Live functional smoke test and version tagging remain pending.
