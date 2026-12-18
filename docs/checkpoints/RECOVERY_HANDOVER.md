@@ -13,3 +13,6 @@ Management approved initial public preview with documented deferrals. PR #1 merg
 
 ## CP005 release registration
 Management screenshot confirms v0.1.0 published as a GitHub pre-release at a3b1bd6 on 18 December 2026, with ZIP and tar.gz source assets. Public interface loading confirmed previously; live functional smoke test remains pending. CP006 application preparation may proceed. No claim of programme eligibility or acceptance.
+
+## CP006 — Programme application submitted
+18 December 2026: management supplied the Codex for Open Source submission confirmation. Application received; selection pending. No guaranteed benefits or decision date. Continue genuine open-source maintenance; next planned release v0.2.0 expands to 30 utilities. Live calculation smoke test and approved technical review deferrals remain outstanding. No additional credits purchased.
