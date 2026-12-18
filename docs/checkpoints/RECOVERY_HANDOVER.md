@@ -10,3 +10,6 @@ Repository: gsgopalan/samikatex-textile-toolkit; branch ott-cp001-foundation. Ei
 
 ## CP005 public deployment — 18 December 2026
 Management approved initial public preview with documented deferrals. PR #1 merged at 6fc5b99ccf69375f09448a2db2c87199a629741d. Pages configured main / root, HTTPS; management screenshot confirms public interface loads at https://gsgopalan.github.io/samikatex-textile-toolkit/. Live calculation smoke test and version tag remain pending. Connector lacks release/tag creation. No paid credits purchased.
+
+## CP005 release registration
+Management screenshot confirms v0.1.0 published as a GitHub pre-release at a3b1bd6 on 18 December 2026, with ZIP and tar.gz source assets. Public interface loading confirmed previously; live functional smoke test remains pending. CP006 application preparation may proceed. No claim of programme eligibility or acceptance.
