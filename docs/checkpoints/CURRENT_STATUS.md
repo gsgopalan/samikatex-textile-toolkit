@@ -1,2 +1,2 @@
 # Current status
-CP001 foundation in progress. No functional calculators or deployment. Main unchanged by foundation work. Prior push CI passed; final revision requires verification.
+CP004 verification in progress; eight calculators implemented. Development branch ott-cp001-foundation; no main merge, tag or Pages deployment authorised. Original Master V1.0 preserved; subsequent identity and Indian unit amendments apply. Latest interface/test revision 83d8c63. No additional credits purchased.
