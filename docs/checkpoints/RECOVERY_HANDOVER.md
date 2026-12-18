@@ -7,3 +7,6 @@ Repository: gsgopalan/samikatex-textile-toolkit; branch ott-cp001-foundation. Ei
 
 ## Final acceptance preparation
 735287a passed foundation 50312067445 and cross-browser 50312067535. Management confirmed all five manual checklist items on 18 December 2026. Resume from branch HEAD. No merge, tag or deployment yet. Outstanding: explicit technical formula acceptance, branded-browser coverage or approved deferral, final artifact reconciliation and publication approval.
+
+## CP005 public deployment — 18 December 2026
+Management approved initial public preview with documented deferrals. PR #1 merged at 6fc5b99ccf69375f09448a2db2c87199a629741d. Pages configured main / root, HTTPS; management screenshot confirms public interface loads at https://gsgopalan.github.io/samikatex-textile-toolkit/. Live calculation smoke test and version tag remain pending. Connector lacks release/tag creation. No paid credits purchased.
