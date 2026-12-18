@@ -18,3 +18,6 @@ Eight OTT-01 GSM and weight calculators; Indian textile units; local browser cal
 
 ## Limitations
 Automated engine tests do not replace manual browser acceptance. No laboratory certification or independent security audit. CSV exports utility and result only. Print uses browser page printing. Normalized unit inputs may retain floating-point conversion error. No additional credits purchased.
+
+## Revised interface acceptance evidence
+735287a: foundation 50312067445 and three-engine run 50312067535 passed. Management opened the offline preview on Windows and demonstrated 340 g / (1 m × 112 in) = 119.52 GSM, matching the expected result. Revised paired unit fields and result display visible in management screenshot. This is partial manual acceptance, not confirmation of all browsers or all eight tools. Remaining manual and technical gates above stay open.
