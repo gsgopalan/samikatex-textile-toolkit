@@ -1,12 +1,1 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
-const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
-test('foundation declares ES modules and native tests', async () => {
- const pkg = JSON.parse(await read('package.json'));
- assert.equal(pkg.type, 'module');
- assert.equal(pkg.scripts.test, 'node --test');
-});
-test('preview explicitly states calculators are not available', async () => {
- assert.match(await read('index.html'), /No calculators are available/);
-});
+import test from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';const read=p=>readFile(new URL('../'+p,import.meta.url),'utf8');test('foundation configuration',async()=>{const p=JSON.parse(await read('package.json'));assert.equal(p.type,'module');assert.equal(p.scripts.test,'node --test');});test('preview links calculator module and discloses preliminary status',async()=>{const h=await read('index.html');assert.match(h,/src\/ui\/app\.js/);assert.match(h,/independent review pending/);});
