@@ -1,5 +1,5 @@
 # OTT-01 GSM and weight
-Preliminary engineering formulas, independent reference review pending. Use metres, square metres, grams and kilograms internally. Rectangular uniform fabric; no allowances for shrinkage, cutting, moisture or waste.
+Revision 1.1 — mathematical reference cross-check completed; human technical acceptance pending. Use metres, square metres, grams and kilograms internally. Rectangular uniform fabric; no allowances for shrinkage, cutting, moisture or waste.
 
 | ID | Formula | Worked example |
 |---|---|---|
@@ -12,4 +12,10 @@ Preliminary engineering formulas, independent reference review pending. Use metr
 | OTT-01-07 | floor(available kg/piece kg) | floor(10.5/1) = 10 pieces |
 | OTT-01-08 | sum(area × GSM)/sum(area) | (3 × 400 + 7 × 500)/10 = 470 GSM |
 
-Conversion reference candidate: NIST SP 811, https://www.nist.gov/pml/special-publication-811 . Reference not independently inspected in this checkpoint. Exact inch 0.0254 m, foot 0.3048 m, yard 0.9144 m, pound 0.45359237 kg, ounce 28.349523125 g. No laboratory certification claim.
+## Reference review (18 December 2026)
+- NIST Handbook 130 (2023), Appendix A: https://doi.org/10.6028/NIST.HB.130-2023 — confirms exact inch and square-inch conversion.
+- ASTM D3776/D3776M-20(2025), scope: https://webstore.ansi.org/standards/astm/ASTMD3776D3776M202025 — identifies fabric mass per area as the measured property. The 2020 edition calculation excerpt was cross-checked for dimensional consistency.
+- IDs 01–02 follow mass divided by area; 03–05 are algebraic rearrangements; 06 multiplies identical piece mass; 07 floors the mass ratio; 08 divides total zone mass by total zone area. These are independent mathematical derivations, not a reproduction of a laboratory method.
+- Use net fabric mass, consistent dimensions and non-overlapping zones. Quantity assumes identical pieces and excludes cutting waste. No claim of ASTM compliance or laboratory certification.
+- Indian textile units apply per management amendment. International conversions are reserved for the conversion module.
+- Tests: tests/gsm.test.js, tests/gsm-verification.test.js and tests/browser.spec.mjs.
