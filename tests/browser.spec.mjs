@@ -95,3 +95,32 @@ test('documentation and CSV export',async({page})=>{
  await card.getByRole('button',{name:'Export CSV'}).click();
  expect(await page.evaluate(()=>window.exportCalls)).toBe(0);
 });
+
+test('copy and print dispatch only intended browser operations',async({page})=>{
+ await page.addInitScript(()=>{
+  window.copied=[];window.printCalls=0;
+  Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.copied.push(text);}}});
+  window.print=()=>{window.printCalls++;};
+ });
+ await page.goto('http://127.0.0.1:8000/');
+ const card=page.locator('.tool').first();
+ await card.getByRole('button',{name:'Copy result'}).click();
+ expect(await page.evaluate(()=>window.copied)).toEqual([]);
+ for(const [i,v] of [500,2,0.5].entries())await card.locator('input').nth(i).fill(String(v));
+ await card.getByRole('button',{name:'Calculate',exact:true}).click();
+ await card.getByRole('button',{name:'Copy result'}).click();
+ expect(await page.evaluate(()=>window.copied)).toEqual(['500 g/m²']);
+ await card.getByRole('button',{name:'Print',exact:true}).click();
+ expect(await page.evaluate(()=>window.printCalls)).toBe(1);
+ await card.locator('input').first().fill('600');
+ await card.getByRole('button',{name:'Copy result'}).click();
+ expect(await page.evaluate(()=>window.copied)).toEqual(['500 g/m²']);
+});
+test('tablet and desktop layout fits viewport',async({page})=>{
+ for(const width of [768,1024,1440]){
+  await page.setViewportSize({width,height:900});
+  await page.goto('http://127.0.0.1:8000/');
+  await expect(page.locator('.tool')).toHaveCount(8);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+ }
+});
