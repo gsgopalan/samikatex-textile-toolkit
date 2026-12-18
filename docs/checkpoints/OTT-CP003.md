@@ -1,0 +1,3 @@
+ # OTT-CP003 — Development preview
+
+CP001 foundation files and earlier CI success preserved. CP002 eight pure GSM functions and expected-value tests implemented. CP003 eight browser forms, search, responsive CSS and automatic colour scheme implemented. Latest implementation commit a535573d865de30eeda9e5743f09579b8e82d41a. No merge or deployment. Pending: exact master upload, independent formula references, imperial inputs, copy/print/export, variable zone UI (currently two zones), numerical edge cases, browser/accessibility tests, final CI and management acceptance. Windows workspace unverified. Continue from this branch; do not restart.
