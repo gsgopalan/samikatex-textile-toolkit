@@ -1,3 +1,6 @@
 # CP001 recovery handover
 
 Foundation branch: ott-cp001-foundation. Existing main README and MIT licence preserved. Static preview, CSS, module directories, package configuration, native test scaffold, community policies and CI configuration created. CI results not yet verified. Master V1.0 remains authoritative; full master and remaining cumulative registers must be preserved before CP001 acceptance. Windows workspace unverified. No functional calculators, deployment or release. Next: verify branch files and CI, complete registers, review CP001 before merging; then CP002 shared engine.
+
+## CP004 latest recovery checkpoint — 18 December 2026
+Repository: gsgopalan/samikatex-textile-toolkit; branch ott-cp001-foundation. Eight GSM calculators implemented with Indian textile units. Master preserved at 7e3f33a; documentation/export safeguards 0093e47; browser tests 83d8c63 passed; workflow runtime upgrade b69ff247 passed all three engines (50308234367, management screenshot confirms). Foundation 50308234347 passed. Resume from branch HEAD; do not restart. Remaining: clipboard/print, numerical boundary review, manual browser acceptance, formula human acceptance, release notes and management approval before merge/deployment. No purchased credits. No private business data or ERP changes.
