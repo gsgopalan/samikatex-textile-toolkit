@@ -13,3 +13,27 @@ test('eight calculators render and metric calculation works',async({page})=>{
  await last.getByRole('button',{name:'Add zone'}).click();
  await expect(last.locator('input')).toHaveCount(6);
 });
+
+test('all eight calculators return expected Indian-unit results',async({page})=>{
+ await page.goto('http://127.0.0.1:8000/');
+ const cases=[[[500,2,0.5],'500 g/m²'],[[5,0.01],'500 g/m²'],[[2,1,500],'1 kg'],[[1,1,500],'2 m'],[[1,2,500],'1 m'],[[2,1,500,10],'10 kg'],[[10,2,1,500],'10 pieces'],[[1,400,3,600],'550 g/m²']];
+ for(const [i,[values,result]] of cases.entries()){
+  const card=page.locator('.tool').nth(i);
+  for(const [j,v] of values.entries()) await card.locator('input').nth(j).fill(String(v));
+  await card.getByRole('button',{name:'Calculate',exact:true}).click();
+  await expect(card.locator('output')).toHaveText(result);
+  await card.getByRole('button',{name:'Reset',exact:true}).click();
+  await expect(card.locator('output')).toBeEmpty();
+ }
+});
+test('inch and centimetre dimensions normalize correctly',async({page})=>{
+ await page.goto('http://127.0.0.1:8000/');
+ const card=page.locator('.tool').first();
+ await card.getByRole('spinbutton',{name:'Weight',exact:true}).fill('129.032');
+ await card.getByRole('spinbutton',{name:'Length',exact:true}).fill('20');
+ await card.getByRole('combobox',{name:'Length unit',exact:true}).selectOption({label:'in'});
+ await card.getByRole('spinbutton',{name:'Width',exact:true}).fill('50.8');
+ await card.getByRole('combobox',{name:'Width unit',exact:true}).selectOption({label:'cm'});
+ await card.getByRole('button',{name:'Calculate',exact:true}).click();
+ await expect(card.locator('output')).toHaveText('500 g/m²');
+});
