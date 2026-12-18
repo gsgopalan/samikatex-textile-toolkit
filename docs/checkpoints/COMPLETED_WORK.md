@@ -1,2 +1,2 @@
 # Completed work
-CP000 planning approved. CP001 branch created; initial README and MIT licence inspected; static preview, module directories, native test scaffold, CI, community policies and templates committed. Push CI for 38dbcc8f49d109a5b79252aad234bd53d5557023 completed successfully (run 50290457721).
+CP001 foundation, CP002 eight GSM functions, CP003 eight interfaces with Indian textile units. CP004 original master preserved (7e3f33a), formula documentation (f466a46), all three engine checks passed for 8728c64 (50307370189), foundation passed (50307370300). Worked examples and export guards committed 0093e47; additional tests 83d8c63 await verification.
