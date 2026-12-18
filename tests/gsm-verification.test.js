@@ -33,3 +33,20 @@ test('invalid domains and integer boundaries',()=>{
  assert.throws(()=>g.quantityFromWeight(Number.MAX_VALUE,1,1,500),RangeError);
  assert.throws(()=>g.weightKg(Number.MAX_VALUE,2,500),RangeError);
 });
+
+test('whole-piece boundaries with binary-exact mass',()=>{
+ for(const n of [1,2,3,10,100,1000000]){
+  const mass=n*0.5;
+  assert.equal(g.quantityFromWeight(mass,1,1,500),n);
+  assert.equal(g.quantityFromWeight(mass-0.000001,1,1,500),n-1);
+  assert.equal(g.quantityFromWeight(mass+0.000001,1,1,500),n);
+ }
+});
+test('decimal mass boundary is conservative',()=>{
+ const piece=g.weightKg(1,1,300);
+ for(const mass of [0.3,0.6,0.9,1.2,3,30]){
+  const q=g.quantityFromWeight(mass,1,1,300);
+  assert.ok(q*piece<=mass+Number.EPSILON*Math.max(1,mass));
+  assert.ok(Math.abs(q-Math.round(mass/0.3))<=1);
+ }
+});
