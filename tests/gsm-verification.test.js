@@ -42,11 +42,13 @@ test('whole-piece boundaries with binary-exact mass',()=>{
   assert.equal(g.quantityFromWeight(mass+0.000001,1,1,500),n);
  }
 });
-test('decimal mass boundary is conservative',()=>{
+test('decimal mass boundary is exact',()=>{
  const piece=g.weightKg(1,1,300);
  for(const mass of [0.3,0.6,0.9,1.2,3,30]){
   const q=g.quantityFromWeight(mass,1,1,300);
   assert.ok(q*piece<=mass+Number.EPSILON*Math.max(1,mass));
-  assert.ok(Math.abs(q-Math.round(mass/0.3))<=1);
+  assert.equal(q,Math.round(mass/0.3));
  }
 });
+
+test('decimal floor does not round up a genuine shortfall',()=>{assert.equal(g.quantityFromWeight(0.8999999999999999,1,1,300),2);assert.equal(g.quantityFromWeight(0.9,1,1,300),3);});
