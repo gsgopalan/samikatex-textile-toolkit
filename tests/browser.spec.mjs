@@ -37,3 +37,18 @@ test('inch and centimetre dimensions normalize correctly',async({page})=>{
  await card.getByRole('button',{name:'Calculate',exact:true}).click();
  await expect(card.locator('output')).toHaveText('500 g/m²');
 });
+
+test('weighted zones reset and changed inputs invalidate results',async({page})=>{
+ await page.goto('http://127.0.0.1:8000/');
+ const card=page.locator('.tool').last();
+ await card.getByRole('button',{name:'Add zone'}).click();
+ for(const [i,v] of [1,400,1,500,1,600].entries()) await card.locator('input').nth(i).fill(String(v));
+ await card.getByRole('button',{name:'Calculate',exact:true}).click();
+ await expect(card.locator('output')).toHaveText('500 g/m²');
+ await card.locator('input').first().fill('2');
+ await expect(card.locator('output')).toBeEmpty();
+ await card.getByRole('button',{name:'Reset',exact:true}).click();
+ await expect(card.locator('input')).toHaveCount(4);
+ await card.getByRole('button',{name:'Add zone'}).click();
+ await expect(card.getByRole('spinbutton',{name:'Zone 3 area',exact:true})).toBeVisible();
+});
