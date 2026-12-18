@@ -1,5 +1,5 @@
 # v0.1.0 release candidate — acceptance checklist
-Status: draft, not authorised for release.
+Status: management authorised initial public preview, 18 December 2026.
 
 ## Scope
 Eight OTT-01 GSM and weight calculators; Indian textile units; local browser calculations; MIT licence. No commercial ERP or private data integration.
@@ -24,3 +24,5 @@ Automated engine tests do not replace manual browser acceptance. No laboratory c
 
 ## Management manual acceptance — 18 December 2026
 Management explicitly confirmed all eight calculators using known textile specifications, Copy result, Print/Save as PDF, CSV export and revised interface. This confirms the five-item checklist, not separate branded-browser coverage or independent technical certification. Final publication approval remains pending. Management must explicitly accept any deferred manual branded-browser coverage and formula review limitations before publication.
+
+Management explicitly approved publication and deferral of independent human formula review and additional branded browser coverage. Final deployment verification remains required.
