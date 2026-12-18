@@ -17,7 +17,7 @@ test('independent SI mass balance and inverse calculations',()=>{
 test('imperial reference: exact inch and pound definitions',()=>{
  const inch=0.0254, pound=0.45359237;
  near(g.weightKg(30*inch,60*inch,500),0.580644);
- near(g.gsmFromDimensions(pound*1000,36*inch,36*inch),542.4911529811208);
+ near(g.gsmFromDimensions(pound*1000,36*inch,36*inch),542.4919595981168);
 });
 test('unequal zones conserve mass',()=>{
  near(g.weightedGsm([{areaM2:0.3,gsm:400},{areaM2:0.7,gsm:500}]),470);
