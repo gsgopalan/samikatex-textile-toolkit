@@ -70,7 +70,7 @@ test('automated accessibility scan in light and dark themes',async({page})=>{
  for(const colorScheme of ['light','dark']){
   await page.emulateMedia({colorScheme});
   await page.goto('http://127.0.0.1:8000/');
-  await page.addScriptTag({path:'node_modules/axe-core/axe.min.js'});
+  await page.addScriptTag({url:'/node_modules/axe-core/axe.min.js'});
   const results=await page.evaluate(async()=>await window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));
   expect(results.violations.map(v=>({id:v.id,description:v.description,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);
  }
@@ -124,3 +124,5 @@ test('tablet and desktop layout fits viewport',async({page})=>{
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
  }
 });
+
+test('security policy blocks inline script execution',async({page})=>{await page.goto('http://127.0.0.1:8000/'); await page.evaluate(()=>{const script=document.createElement('script');script.textContent='window.inlineExecuted=true';document.head.append(script);});expect(await page.evaluate(()=>window.inlineExecuted)).toBeUndefined();});
